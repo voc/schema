@@ -222,7 +222,7 @@ classes:
         required: true
       slug: {}
       type:
-        range: referce_type_options
+        range: room_type_options
       guid:
         required: true
       stream_id: {}
@@ -246,12 +246,17 @@ classes:
     - type
     - url
     - title
+    - service
     slot_usage:
       type:
-        range: referce_type_options
+        range: reference_type_options
       url:
         required: true
       title: {}
+      service:
+        description: Only needed when the URL alone doesn't unambiguously identify
+          the software, e.g. a self-hosted instance.
+        range: reference_service_options
 
   Image:
     slots:
@@ -296,16 +301,39 @@ classes:
 
 
 enums:
-  referce_type_options:
+  reference_type_options:
     permissible_values:
-      slides: {}
-      paper: {}
-      web: {}
-      blog: {}
-      article: {}
-      media: {}
-      related: {}
-      activitypub: {}
+      SLIDES: {}
+      PAPER: {}
+      WEB: {}
+      BLOG: {}
+      ARTICLE: {}
+      BOOK: {}
+      MEDIA: {}
+      RELATED: {}
+      FEEDBACK: {}
+      ORIGIN: {}
+      ACTIVITYPUB: {}
+      ATPROTO: {}
+
+  reference_service_options:
+    permissible_values:
+      MASTODON: {}
+      VOCTOWEB: {}
+      PEERTUBE: {}
+      FORGEJO: {}
+      GITLAB: {}
+
+  room_type_options:
+    permissible_values:
+      LECTURE_HALL: {}
+      STAGE: {}
+      WORKSHOP: {}
+      OUTSIDE: {}
+      VIRTUAL: {}
+      PROJECT: {}
+      HANGAR: {}
+      OTHER: {}
 
   recording_options:
     permissible_values:
@@ -404,6 +432,8 @@ slots:
     range: HubAssembly
   recording:
     range: recording_options
+  service:
+    range: reference_service_options
   schedule:
     range: Schedule
     required: true
